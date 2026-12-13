@@ -30,13 +30,11 @@
 <meta name="twitter:image" content="https://barretos.cr/og.jpg">
 <meta name="twitter:image:alt" content="Logo de Barretos Western Store">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,30..100;1,9..144,300..900,30..100&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,30..100;1,9..144,300..900,30..100&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" href="../assets/fonts/besley-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="../assets/styles.css?v=20260622">
-<link rel="stylesheet" href="../assets/legal.css?v=20260622">
+<link rel="stylesheet" href="../assets/styles.css?v=20261213g">
+<link rel="stylesheet" href="../assets/legal.css?v=20261213g">
 
 <script type="application/ld+json">
 {
@@ -51,7 +49,7 @@
     "url": "https://barretos.cr"
   },
   "datePublished": "2026-06-08",
-  "dateModified": "2026-06-22",
+  "dateModified": "2026-12-13",
   "publisher": {
     "@type": "ClothingStore",
     "name": "Barretos Western Store",
@@ -83,6 +81,14 @@
 </script>
 </head>
 <body>
+  <!-- Ícono de WhatsApp: se reutiliza con <use href="#wa"> en botones, tarjetas y botón flotante -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="wa" viewBox="0 0 24 24">
+      <path fill="currentColor"
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </symbol>
+  </svg>
+
 
 <a class="skip-link" href="#main">Saltar al contenido</a>
 
@@ -106,9 +112,9 @@
 
     <nav class="site-nav site-nav--right" aria-label="Navegación principal derecha">
       <ul>
+        <li><a href="../#como-comprar">Cómo comprar</a></li>
         <li><a href="../#instagram">Galería</a></li>
-        <li><a href="../#visitenos">Visítenos</a></li>
-        <li><a href="../#connect">Contacto</a></li>
+        <li><a href="../#visitenos">Contacto</a></li>
       </ul>
     </nav>
 
@@ -118,19 +124,19 @@
   <div class="mobile-nav" id="mobile-nav" hidden>
     <ul>
       <li><a href="../#categorias">Categorías</a></li>
+      <li><a href="../#como-comprar">Cómo comprar</a></li>
       <li><a href="../#marcas">Marcas</a></li>
       <li><a href="../#por-que">Por qué Barretos</a></li>
       <li><a href="../#instagram">Galería</a></li>
-      <li><a href="../#visitenos">Visítenos</a></li>
-      <li><a href="../#connect">Contacto</a></li>
+      <li><a href="../#testimonios">Testimonios</a></li>
+      <li><a href="../#visitenos">Visítenos y contacto</a></li>
+      <li><a href="../#connect">Redes</a></li>
     </ul>
   </div>
 </header>
 
-<a class="fab-whatsapp" href="https://wa.me/50688443180?text=Hola%20Barretos" rel="noopener" aria-label="Escribir por WhatsApp">
-  <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
-    <path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-.3-.1-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.4-.5.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.7-1-2.3-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.5 1 2.8 1.2 3 .1.2 2.1 3.2 5 4.4.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4 0-.1-.2-.2-.5-.4M12 2.2C6.6 2.2 2.2 6.6 2.2 12c0 1.7.4 3.3 1.3 4.8L2.1 22l5.3-1.4c1.4.8 3 1.2 4.6 1.2 5.4 0 9.8-4.4 9.8-9.8S17.4 2.2 12 2.2"/>
-  </svg>
+<a class="fab-whatsapp" data-fab href="https://wa.me/50688443180?text=Hola%20Barretos" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg class="wa-icon" width="24" height="24" aria-hidden="true"><use href="#wa" /></svg>
   <span class="fab-label">WhatsApp</span>
 </a>
 
@@ -138,12 +144,8 @@
   <article class="legal-article container">
 
     <header class="legal-head">
-      <p class="eyebrow">
-        <span class="rule"></span>
-        Documento legal · Última actualización 22 de junio, 2026
-      </p>
       <h1 class="display display--md">
-        Política de <em>Privacidad</em>.
+        Política de privacidad
       </h1>
       <p class="lead">
         En Barretos Western Store respetamos su privacidad y nos
@@ -151,6 +153,7 @@
         <strong>Ley N° 8968</strong> de Protección de la Persona frente al
         Tratamiento de sus Datos Personales y su Reglamento.
       </p>
+      <p class="legal-date">Última actualización: 13 de diciembre, 2026</p>
     </header>
 
     <nav class="legal-toc" aria-label="Tabla de contenidos">
@@ -171,8 +174,7 @@
     </nav>
 
     <section id="responsable" class="legal-section">
-      <span class="legal-num">i.</span>
-      <h2>Identificación del responsable</h2>
+      <h2>1. Identificación del responsable</h2>
       <p>
         El responsable del tratamiento de sus datos personales es
         <strong>Grupo Barretos Sociedad Anónima</strong>, cédula jurídica
@@ -182,15 +184,14 @@
         <em>Barretos Western Store CR</em>.
       </p>
       <p>
-        Para consultas sobre privacidad puede escribirnos a
-        <a href="mailto:hola@barretos.cr">hola@barretos.cr</a> o por
-        WhatsApp al <a href="tel:+50688443180">+506 8844 3180</a>.
+        Para consultas sobre privacidad puede escribirnos por WhatsApp al
+        <a href="https://wa.me/50688443180" rel="noopener">+506 8844 3180</a>
+        o llamarnos al <a href="tel:+50640366870">+506 4036-6870</a>.
       </p>
     </section>
 
     <section id="datos" class="legal-section">
-      <span class="legal-num">ii.</span>
-      <h2>Qué información recopilamos</h2>
+      <h2>2. Qué información recopilamos</h2>
       <p>
         Este sitio web es informativo y no cuenta con tienda en línea,
         formularios de registro ni recolección directa de datos personales.
@@ -211,7 +212,12 @@
           <strong>Datos analíticos agregados:</strong> usamos Google
           Analytics 4 con anonimización de IP para recopilar estadísticas
           de uso (páginas vistas, eventos de interacción, tipo de
-          dispositivo, país, navegador). Estos datos son <em>seudónimos</em>
+          dispositivo, país, navegador). Si abre WhatsApp desde el
+          sitio, registramos qué botón usó y, cuando las elige, la
+          categoría, la marca, la talla y si compra para usted o para su
+          negocio. Analytics también puede registrar el enlace que abrió,
+          con el mensaje sugerido; no recibe su número ni la conversación
+          en WhatsApp. Estos datos son <em>seudónimos</em>
           y no permiten identificarle personalmente.
         </li>
         <li>
@@ -223,8 +229,7 @@
     </section>
 
     <section id="uso" class="legal-section">
-      <span class="legal-num">iii.</span>
-      <h2>Cómo usamos su información</h2>
+      <h2>3. Cómo usamos su información</h2>
       <p>Usamos su información únicamente para las siguientes finalidades:</p>
       <ul>
         <li>Atender consultas sobre productos, tallas, disponibilidad y precios.</li>
@@ -240,8 +245,7 @@
     </section>
 
     <section id="terceros" class="legal-section">
-      <span class="legal-num">iv.</span>
-      <h2>Compartir con terceros</h2>
+      <h2>4. Compartir con terceros</h2>
       <p>
         Para el funcionamiento del sitio y la atención al cliente, su
         información puede ser procesada por los siguientes servicios de
@@ -256,11 +260,10 @@
           <a href="https://privacycenter.instagram.com/policy" rel="noopener" target="_blank">de Instagram/Meta</a>.
         </li>
         <li>
-          <strong>Google LLC (Analytics, Search Console, Maps y Fonts):</strong>
+          <strong>Google LLC (Analytics, Search Console y Maps):</strong>
           usamos Google Analytics 4 con anonimización de IP para entender
           cómo se usa el sitio; Google Search Console para indexación y
-          rendimiento orgánico; Maps para el mapa embebido y Fonts para las
-          tipografías. Todo bajo la
+          rendimiento orgánico; Maps para el mapa embebido. Todo bajo la
           <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Política de Privacidad de Google</a>.
         </li>
         <li>
@@ -283,8 +286,7 @@
     </section>
 
     <section id="derechos" class="legal-section">
-      <span class="legal-num">v.</span>
-      <h2>Sus derechos</h2>
+      <h2>5. Sus derechos</h2>
       <p>
         Conforme a la Ley N° 8968, usted tiene los siguientes derechos
         sobre sus datos personales (derechos ARCO):
@@ -299,12 +301,12 @@
     </section>
 
     <section id="ejercer" class="legal-section">
-      <span class="legal-num">vi.</span>
-      <h2>Cómo ejercer sus derechos</h2>
+      <h2>6. Cómo ejercer sus derechos</h2>
       <p>
         Para ejercer cualquiera de los derechos descritos, envíenos una
-        solicitud a <a href="mailto:hola@barretos.cr">hola@barretos.cr</a>
-        indicando:
+        solicitud por WhatsApp al
+        <a href="https://wa.me/50688443180" rel="noopener">+506 8844 3180</a>
+        o preséntela en nuestra tienda en Cartago, indicando:
       </p>
       <ul>
         <li>Nombre completo y copia de su documento de identidad.</li>
@@ -319,8 +321,7 @@
     </section>
 
     <section id="cookies" class="legal-section">
-      <span class="legal-num">vii.</span>
-      <h2>Cookies y tecnologías similares</h2>
+      <h2>7. Cookies y tecnologías similares</h2>
       <p>
         Este sitio utiliza cookies con dos finalidades:
       </p>
@@ -333,7 +334,7 @@
         </li>
         <li>
           <strong>Cookies de terceros incrustados:</strong> el mapa de
-          Google Maps, las tipografías de Google Fonts y el feed de
+          Google Maps y el feed de
           Instagram embebido mediante Elfsight pueden establecer sus
           propias cookies bajo sus políticas. El feed de Instagram se
           carga al visitar la sección "Galería", de forma independiente a
@@ -360,9 +361,7 @@
       </ul>
       <p>
         Las opciones "Do Not Track" y "Global Privacy Control" desactivan
-        el seguimiento analítico (Google Analytics). El feed de Instagram
-        embebido y el mapa se cargan de forma independiente; para
-        bloquearlos, configure su navegador para rechazar cookies de
+        el seguimiento analítico (Google Analytics). El mapa y el feed de Instagram se cargan de forma independiente; para bloquearlos, configure su navegador para rechazar cookies de
         terceros.
       </p>
       <p>
@@ -372,8 +371,7 @@
     </section>
 
     <section id="menores" class="legal-section">
-      <span class="legal-num">viii.</span>
-      <h2>Menores de edad</h2>
+      <h2>8. Menores de edad</h2>
       <p>
         Este sitio no está dirigido a menores de 13 años. No recopilamos
         intencionalmente datos de menores sin el consentimiento verificable
@@ -384,8 +382,7 @@
     </section>
 
     <section id="seguridad" class="legal-section">
-      <span class="legal-num">ix.</span>
-      <h2>Seguridad de la información</h2>
+      <h2>9. Seguridad de la información</h2>
       <p>
         Implementamos medidas técnicas y organizativas razonables para
         proteger sus datos contra acceso no autorizado, pérdida, alteración
@@ -396,8 +393,7 @@
     </section>
 
     <section id="cambios" class="legal-section">
-      <span class="legal-num">x.</span>
-      <h2>Cambios a esta política</h2>
+      <h2>10. Cambios a esta política</h2>
       <p>
         Podemos actualizar esta Política de Privacidad periódicamente. La
         versión vigente siempre estará publicada en esta misma URL con la
@@ -407,8 +403,7 @@
     </section>
 
     <section id="contacto" class="legal-section">
-      <span class="legal-num">xi.</span>
-      <h2>Contacto y autoridad reguladora</h2>
+      <h2>11. Contacto y autoridad reguladora</h2>
       <p>
         Para cualquier consulta, solicitud o queja relacionada con sus
         datos personales:
@@ -417,10 +412,6 @@
         <div>
           <dt>Responsable</dt>
           <dd>Grupo Barretos S.A. (cédula jurídica 3-101-903898)</dd>
-        </div>
-        <div>
-          <dt>Correo</dt>
-          <dd><a href="mailto:hola@barretos.cr">hola@barretos.cr</a></dd>
         </div>
         <div>
           <dt>Llamar</dt>
@@ -451,16 +442,18 @@
   <div class="container footer-grid">
     <div class="footer-brand">
       <img class="footer-logo" src="../assets/logo-illustrated-400.webp" srcset="../assets/logo-illustrated-400.webp 400w, ../assets/logo-illustrated-800.webp 800w" sizes="168px" width="1211" height="1174" alt="Barretos Western Store CR" loading="lazy">
-      <p>La mejor tienda vaquera de Costa Rica.<br>Importación · Exclusividad · Calidad.</p>
+      <p>La mejor tienda vaquera de Costa Rica.<br>Importación, exclusividad y calidad desde 2000.</p>
     </div>
 
     <nav aria-label="Navegación pie de página" class="footer-nav">
       <h3>Sitio</h3>
       <ul>
         <li><a href="../#categorias">Categorías</a></li>
+        <li><a href="../#como-comprar">Cómo comprar</a></li>
         <li><a href="../#marcas">Marcas</a></li>
         <li><a href="../#por-que">Por qué Barretos</a></li>
-        <li><a href="../#visitenos">Visítanos</a></li>
+        <li><a href="../#instagram">Galería</a></li>
+        <li><a href="../#visitenos">Visítenos</a></li>
       </ul>
     </nav>
 
@@ -470,7 +463,6 @@
         <li><a href="https://wa.me/50688443180" rel="noopener">WhatsApp</a></li>
         <li><a href="https://instagram.com/barretoscr" rel="noopener">Instagram</a></li>
         <li><a href="https://tiktok.com/@barretoscr" rel="noopener">TikTok</a></li>
-        <li><a href="mailto:hola@barretos.cr">hola@barretos.cr</a></li>
       </ul>
     </div>
 
@@ -487,7 +479,7 @@
   </div>
 </footer>
 
-<script src="../assets/script.js" defer></script>
+<script src="../assets/script.js?v=20261213g" defer></script>
 
 <!-- Google Analytics 4 — honra DNT / Global Privacy Control -->
 <script>
