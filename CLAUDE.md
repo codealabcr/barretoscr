@@ -51,13 +51,13 @@ Visitor → Cloudflare proxy (TLS terminates here) → GitHub Pages (origin) →
 ## Architecture & Key Decisions
 
 ### Pages
-- `/` — home (`index.html`): one-page landing with hero, brands strip, 5 categories grid, "Por qué Barretos", Instagram lookbook, testimonials, visit map, social grid, footer.
+- `/` — home (`index.html`): one-page landing with hero, brands, 10 categories split in "Para vestir" and "Para montar", "Cómo comprar", "Por qué Barretos", Instagram feed, testimonials, visit map, social links, footer.
 - `/privacidad/` (`privacidad/index.html`): privacy policy. Costa Rica **Ley N° 8968** with ARCO derechos. Links to PRODHAB as regulator.
 
 Both pages share the same header (centered logo with split nav) and footer (4-column).
 
 ### Logo (`assets/logo.svg`)
-The logo lives **inline as `<symbol id="brand-mark">`** in `index.html` (after `<body>`), referenced via `<svg><use href="#brand-mark"/></svg>` in both the header and footer. Color is controlled by CSS `color` because the symbol has `fill="currentColor"`.
+The site shows `assets/logo-illustrated-*.webp` in header and footer. The vector version is not in use today; when it was, it lived **inline as `<symbol id="brand-mark">`** in `index.html` (after `<body>`), referenced via `<svg><use href="#brand-mark"/></svg>` in both the header and footer. Color is controlled by CSS `color` because the symbol has `fill="currentColor"`.
 
 On the privacy page, the logo is loaded as `<img src="../assets/logo.svg">` (no symbol indirection — that page doesn't need it).
 
@@ -76,7 +76,7 @@ npx svgo assets/logo.svg --multipass --precision=2   # NEVER --precision=0 (brea
 - `assets/styles.css` — main stylesheet. Mobile-first, CSS variables at `:root` for palette and fonts.
 - `assets/legal.css` — extra styles for legal pages (TOC, numbered sections). Only loaded on `/privacidad/`.
 
-**Cache-busting:** every stylesheet link uses a `?v=YYYYMMDD` query string (e.g. `assets/styles.css?v=20260608`). Cloudflare and the browser cache the file by full URL, so the query string is what forces a refresh. **When you make a CSS change that should reach existing visitors immediately, bump the version in every `?v=` in `index.html` and `privacidad/index.html` (3 refs total).** For same-day re-deploys append a letter suffix (`20260608` → `20260608b` → `20260608c`); next-day deploys reset to the new date. A no-op change in CSS with the same `?v=` will sit in stale caches for days.
+**Cache-busting:** every stylesheet link uses a `?v=YYYYMMDD` query string (e.g. `assets/styles.css?v=20260608`). Cloudflare and the browser cache the file by full URL, so the query string is what forces a refresh. **When you make a CSS or JS change that should reach existing visitors immediately, bump the version in every `?v=` in `index.html` and `privacidad/index.html` (5 refs total: 3 stylesheets, 2 `script.js`).** For same-day re-deploys append a letter suffix (`20260608` → `20260608b` → `20260608c`); next-day deploys reset to the new date. A no-op change in CSS with the same `?v=` will sit in stale caches for days.
 
 **Palette** (from brand audit of the physical store + logo):
 - `--bg: #F4EFE5` (crema hueso, dominant)
@@ -87,14 +87,17 @@ npx svgo assets/logo.svg --multipass --precision=2   # NEVER --precision=0 (brea
 - `--whatsapp: #25D366`
 
 **Typography**:
-- Display: `Fraunces` (italic with swashes for emphasis)
-- Body: `Inter`
-- Mono (utility/eyebrows): `DM Mono` — but most usages were globally replaced with `Fraunces` per client preference. The `--f-mono` variable still exists in CSS but is currently unused.
+- Display: `Besley` (500), only for section titles, the hero, testimonials and step numbers.
+- Body, navigation, buttons and labels: `Libre Franklin` (400/600), sentence case.
+- Both are self-hosted in `assets/fonts/` (variable WOFF2). The privacy policy says nothing about Google Fonts because the site no longer loads them; if that changes, update the policy.
+
+**Keep out** (removed 2026-12-13 because they made the site look templated): small spaced uppercase labels above titles, one golden italic word per title, `01/02/03` or `i/ii/iii` on things that are not steps, radial glows, grain overlay, testimonial cards. Solid mustard appears only in the hero facts strip and the "Más vendida" tag.
 
 ### Script (`assets/script.js`)
 Single IIFE handling:
 - Mobile nav toggle (`data-nav-toggle`)
-- Instagram lookbook rail buttons (`data-rail-prev`/`-next`)
+- WhatsApp message builder in "Cómo comprar" (`data-builder`): product, brand, size and "para mí / mi negocio" rewrite the `wa.me` link. Without JS the link keeps a default message. **Do not remove it.**
+- Instagram feed fallback: own photos (`data-ig-fotos`) are hidden once the Elfsight widget (`data-ig-widget`) renders
 - Sticky header shadow on scroll
 - Dynamic copyright year (`data-year`)
 - **GA4 event tracking** (see Analytics section)
@@ -105,13 +108,13 @@ Outside the `<header>` but inside `<body>`. Fixed positioned bottom-right with p
 ## SEO
 
 - **Canonical URLs always absolute to `barretos.cr`**. The origin at `codealabcr.github.io/barretoscr/` is still reachable but should never be the canonical target.
-- **JSON-LD**: one block in `index.html` — `ClothingStore` with full address, geo, hours, sameAs, phone E.164 (no dashes), logo. A `FAQPage` block used to live here but was removed after Google announced FAQ rich results would stop appearing in Search as of 2026-05-07 (Rich Results Test support drops 2026-06). The visible FAQ content on the page stays — only the structured data is gone.
+- **JSON-LD**: one block in `index.html` — `ClothingStore` with full address, geo, hours, sameAs, phone E.164 (no dashes), logo. A `FAQPage` block used to live here but was removed after Google announced FAQ rich results would stop appearing in Search as of 2026-05-07 (Rich Results Test support drops 2026-06). The page has no FAQ section today.
 - `privacidad/` has a `WebPage` JSON-LD with `isPartOf` linking back to the store entity.
 - `robots.txt` and `sitemap.xml` at repo root.
 - **All internal nav links use relative paths** (`href="#section"`, `href="privacidad/"`, `href="../#section"`) so the site works at both the `codealabcr.github.io/barretoscr/` subpath and the `barretos.cr/` root.
 
-### Image placeholder convention
-Unsplash hot-linked product images are placeholder. Each has a `<!-- TODO alt: ... -->` comment above it indicating what the descriptive alt text should be when real catalog photos arrive. Empty `alt=""` is intentional until then.
+### Images
+All product and store photos are real (`assets/categorias/`, `assets/galeria/`) and carry a descriptive `alt`. Second photos in category cards are decorative (`alt=""`). The hero desert photo is AI-generated ambience.
 
 ## Analytics & Privacy
 
@@ -121,12 +124,15 @@ Unsplash hot-linked product images are placeholder. Each has a `<!-- TODO alt: .
 The GA4 bootstrap is wrapped in a **DNT/GPC guard** — if `navigator.doNotTrack`, `navigator.globalPrivacyControl`, or related signals are set, gtag.js never loads and no events fire. This honors what the privacy policy promises. **Do not "simplify" this guard away.**
 
 Event taxonomy fired from `script.js`:
-- `whatsapp_click` (primary conversion) — `link_text`, `location`
+- `whatsapp_click` (primary conversion, already a key event in GA4) — `link_text`, `location`; from category cards also `product_category`; from the builder also `product_category`, `product_brand` (`cualquiera` if none), `product_size`, `buyer_type: personal | negocio`
+- `whatsapp_builder_start` — first interaction with the "Cómo comprar" builder, once per page load
 - `social_click` — `network: instagram | tiktok | facebook`
 - `outbound_click` — `destination: waze | google_maps`
-- `email_click`, `phone_click`
+- `email_click`, `phone_click` — `destination`
 
-Treat `whatsapp_click` as the conversion event when configuring GA4 goals.
+Every event carries `cta_section`: `hero`, `categorias`, `como_comprar`, `por_que`, `instagram`, `visitenos`, `connect`, `boton_flotante`, `menu`, `pie`, `privacidad`. Size is free text, so `product_size` sends `otra` unless it looks like a size.
+
+GA4 property `540640289` has event-scoped custom dimensions for `cta_section`, `product_category`, `product_brand`, `product_size`, `buyer_type`, `network` and `destination` (created 2026-12-13). A new parameter needs its own custom dimension there or it will not show in reports. `link_text` and the page path are built-in dimensions.
 
 ## Common Tasks
 
@@ -134,7 +140,7 @@ Treat `whatsapp_click` as the conversion event when configuring GA4 goals.
 The OG image at `/og.jpg` is generated by composing the logo SVG onto a 1200×630 cream canvas. If the client provides a polished version, replace `/og.jpg` (root) and verify the `og:image:width`/`height` meta tags still match.
 
 ### Add a new section to the home
-Sections follow a numbered editorial pattern (`01`, `02`, etc.). Each section has a `section-head` with `section-num` + h2.display. New sections should keep the same `section-num` counter and link from the split nav in the header.
+Each section has an `h2.display.display--md` with no label or number above it. Link new sections from the split nav in the header and the mobile menu. Avoid repeating the layout of the neighboring section.
 
 ### Update the privacy policy
 Bump the `lastmod` value in:
@@ -162,17 +168,13 @@ If a client question comes up about copy or WA setup, point them at these.
 
 ## Open Items Waiting on Client
 
-- Real catalog photos (replace 11 Unsplash placeholders + complete alt text). Raw photos the client sends arrive in `docs/client-photos/`; intake notes in `docs/CLIENT-INTAKE.md`.
-- Real testimonials with consent (currently 3 fabricated names).
-- Confirm Saturday/Sunday opening hours (client confirmed Mon–Fri 8:00–17:00 jornada continua but didn't specify weekends — JSON-LD `openingHoursSpecification` currently understates if they open weekends).
+- Photos of the store itself, the team, and Wrangler clothing (only a Wrangler bag exists). Raw photos arrive in `docs/client-photos/` (gitignored).
+- A clean vector of the Nokota Horse logo (the traced logo lost its lettering).
+- Elfsight plan: the Instagram widget is over its monthly view limit (`APP_VIEWS_LIMIT_REACHED`, checked 2026-12-13). The home shows the static photos in `assets/galeria/` until it answers again.
 - Confirm legal phone (assumed `+506 8844 3180`).
-- Apply intake response (`docs/CLIENT-INTAKE.md`, captured 2026-06-08) to the site:
-  - Update privacy "Responsable": **Grupo Barretos Sociedad Anónima, cédula jurídica 3-101-903898**.
-  - Update address in JSON-LD + "Visítanos": **Cartago, carretera a Paraíso, del Restaurante Versalles 75 m sur**. Recompute geo coords for JSON-LD.
-  - Update brands strip: Justin Boots, Nokota Horse, Tony Lamas, Ariat, Kimes Ranch, Mesace *(spelling TBC)*, Yellowstone, Wrangler, Roper, Ranch Corral. Highlight the exclusive distributions (Nokota Horse, Justin Boots, Wrangler).
-  - Decide whether categories grid stays at 5 (recommended hero + featured) or expands to the full 10 the client listed.
 
 ### Done
 
 - ~~Domain `barretos.cr` registered, DNS configured, site live with SSL via Cloudflare~~ (2026-06-08).
-- ~~Sociedad legal name + cédula jurídica obtained from client~~ (2026-06-08, pending application to privacy policy).
+- ~~Sociedad legal name + cédula jurídica obtained from client~~ (2026-06-08).
+- ~~Intake response (sociedad, address, brands, 10 categories, Saturday hours) applied to the site~~ (verified 2026-12-13).

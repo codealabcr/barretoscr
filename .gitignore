@@ -35,3 +35,10 @@ build/
 # Fotos del cliente (intake crudo y curado) — no versionar.
 # Los assets que el sitio sirve viven en assets/, no aquí.
 docs/client-photos/
+
+# Material confidencial para inversionistas (deck, PDF y modelo) — no versionar:
+# GitHub Pages publica todo lo que está en el repo.
+docs/inversionistas/
+
+# Trabajo local de diseño (críticas, respaldos, capturas): Pages publica el repo.
+.impeccable/
