@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<meta name="robots" content="noindex, nofollow">
+<title>Viernes Negro 2026 · barretos.cr</title>
+<link rel="icon" href="../../favicon.ico">
+<style>
+@font-face { font-family: "Besley"; font-weight: 400 900; src: url("../../assets/fonts/besley-latin.woff2") format("woff2"); }
+@font-face { font-family: "Libre Franklin"; font-weight: 100 900; src: url("../../assets/fonts/libre-franklin-latin.woff2") format("woff2"); }
+:root {
+  --bg: #F4EFE5; --ink: #1A1714; --accent: #E0A11C; --tabaco: #4A2E1A; --miel: #A06A38;
+  --line: rgba(26,23,20,.14); --soft: rgba(26,23,20,.62); --wa: #25D366;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); }
+body { width: 1080px; font-family: "Libre Franklin", system-ui, sans-serif; color: var(--ink); font-size: 26px; line-height: 1.45; }
+.wrap { padding: 72px 80px 64px; }
+h1, h2, .num, .big { font-family: "Besley", Georgia, serif; font-weight: 500; }
+
+header { display: flex; gap: 36px; align-items: center; padding-bottom: 40px; border-bottom: 2px solid var(--ink); }
+header img { width: 150px; height: auto; }
+header h1 { font-size: 58px; line-height: 1.05; letter-spacing: -.01em; }
+header p { margin-top: 10px; color: var(--soft); font-size: 23px; }
+
+.lead { margin: 48px 0 44px; font-family: "Besley", Georgia, serif; font-size: 44px; line-height: 1.22; }
+.lead b { font-weight: 600; background: linear-gradient(transparent 62%, rgba(224,161,28,.45) 62%); }
+
+.kpis { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.kpi { padding: 28px 0 30px; border-bottom: 1px solid var(--line); }
+.kpi:nth-child(odd) { padding-right: 36px; border-right: 1px solid var(--line); }
+.kpi:nth-child(even) { padding-left: 36px; }
+.kpi .num { font-size: 76px; line-height: 1; display: flex; align-items: baseline; gap: 16px; }
+.kpi .up { font-family: "Libre Franklin", sans-serif; font-size: 28px; font-weight: 600; color: #1f7a3d; }
+.kpi .what { margin-top: 10px; font-weight: 600; font-size: 25px; }
+.kpi .vs { color: var(--soft); font-size: 21px; }
+
+section { margin-top: 60px; }
+h2 { font-size: 38px; line-height: 1.15; margin-bottom: 10px; }
+.sub { color: var(--soft); font-size: 22px; margin-bottom: 28px; }
+
+/* barras semanales */
+.bars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; align-items: end; height: 360px; padding-bottom: 0; border-bottom: 2px solid var(--ink); }
+.bar { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+.bar span { font-family: "Besley", serif; font-size: 30px; margin-bottom: 8px; }
+.bar i { display: block; width: 100%; background: rgba(74,46,26,.28); border-radius: 6px 6px 0 0; }
+.bar.bf i { background: var(--accent); }
+.bar.dic i { background: var(--tabaco); }
+.blabels { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; margin-top: 12px; font-size: 20px; text-align: center; color: var(--soft); line-height: 1.25; }
+.blabels .bf { color: var(--ink); font-weight: 600; }
+.legend { display: flex; gap: 28px; margin-top: 20px; font-size: 20px; color: var(--soft); }
+.legend em { font-style: normal; display: inline-flex; align-items: center; gap: 8px; }
+.legend em::before { content: ""; width: 18px; height: 18px; border-radius: 4px; background: var(--c); }
+
+/* días de la semana BF */
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-top: 8px; }
+.day { border: 1px solid var(--line); border-radius: 10px; padding: 14px 6px 12px; text-align: center; background: rgba(255,255,255,.35); }
+.day b { display: block; font-family: "Besley", serif; font-weight: 500; font-size: 40px; line-height: 1.1; }
+.day small { font-size: 19px; color: var(--soft); }
+.day.peak { background: var(--accent); border-color: var(--accent); }
+.day.peak small { color: var(--ink); }
+.day.fri { border: 2px solid var(--ink); }
+
+ol { list-style: none; counter-reset: n; }
+ol li { counter-increment: n; position: relative; padding: 24px 0 24px 64px; border-top: 1px solid var(--line); }
+ol li::before { content: counter(n); position: absolute; left: 0; top: 18px; font-family: "Besley", serif; font-size: 44px; line-height: 1; color: var(--miel); }
+ol li b { display: block; font-size: 27px; margin-bottom: 4px; }
+ol li p { color: rgba(26,23,20,.82); font-size: 24px; }
+ul.facts { list-style: none; }
+ul.facts li { padding: 20px 0; border-top: 1px solid var(--line); font-size: 25px; }
+ul.facts li b { font-weight: 600; }
+
+.next { margin-top: 64px; background: var(--tabaco); color: var(--bg); border-radius: 18px; padding: 48px 52px 24px; }
+.next h2 { color: var(--bg); }
+.next .sub { color: rgba(244,239,229,.7); }
+.next ol li { border-top-color: rgba(244,239,229,.18); }
+.next ol li::before { color: var(--accent); }
+.next ol li p { color: rgba(244,239,229,.85); }
+
+footer { margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 19px; color: var(--soft); line-height: 1.5; }
+footer b { color: var(--ink); font-weight: 600; }
+
+/* categorías */
+.cats { display: grid; grid-template-columns: 190px 1fr 210px; column-gap: 20px; row-gap: 14px; align-items: center; }
+.cats .name { font-weight: 600; font-size: 24px; }
+.cats .name small { display: block; font-weight: 400; font-size: 18px; color: var(--soft); line-height: 1.2; }
+.cats .track { position: relative; height: 34px; }
+.cats .track i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); border-radius: 0 6px 6px 0; }
+.cats .track u { position: absolute; top: -5px; bottom: -5px; width: 3px; background: var(--ink); }
+.cats .val { font-size: 21px; color: var(--soft); white-space: nowrap; }
+.cats .val b { font-family: "Besley", serif; font-weight: 500; font-size: 32px; color: var(--ink); margin-right: 8px; }
+.cats .val em { font-style: normal; font-weight: 600; color: #1f7a3d; }
+.legend em.tick::before { width: 4px; height: 22px; border-radius: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <img src="../../assets/logo-illustrated-400.webp" width="400" height="388" alt="Barretos Western">
+  <div>
+    <h1>Viernes Negro 2026 en barretos.cr</h1>
+    <p>Para don Guillermo · Semana del 23 al 29 de noviembre, comparada con las tres semanas anteriores</p>
+  </div>
+</header>
+
+<p class="lead">La semana de Viernes Negro, <b>los clics al botón de WhatsApp subieron 64&nbsp;%</b>. Y en diciembre siguió subiendo.</p>
+
+<div class="kpis">
+  <div class="kpi"><div class="num">190 <span class="up">+64&nbsp;%</span></div><div class="what">clics a WhatsApp</div><div class="vs">Antes: 116 por semana</div></div>
+  <div class="kpi"><div class="num">216 <span class="up">+48&nbsp;%</span></div><div class="what">visitas a la página</div><div class="vs">Antes: 146 por semana</div></div>
+  <div class="kpi"><div class="num">121 <span class="up">+54&nbsp;%</span></div><div class="what">llegadas desde Google</div><div class="vs">Antes: 79 por semana</div></div>
+  <div class="kpi"><div class="num">2× </div><div class="what">búsquedas de «Barretos» por nombre</div><div class="vs">28 clics, antes 14 por semana</div></div>
+</div>
+
+<section>
+  <h2>Clics a WhatsApp por semana</h2>
+  <p class="sub">Cada clic es una persona que abrió un chat con la tienda desde la página.</p>
+  <div class="bars">
+    <div class="bar"><span>109</span><i style="height:49.8%"></i></div>
+    <div class="bar"><span>125</span><i style="height:57.1%"></i></div>
+    <div class="bar"><span>113</span><i style="height:51.6%"></i></div>
+    <div class="bar bf"><span>190</span><i style="height:86.8%"></i></div>
+    <div class="bar dic"><span>186</span><i style="height:84.9%"></i></div>
+    <div class="bar dic"><span>219</span><i style="height:100%"></i></div>
+  </div>
+  <div class="blabels">
+    <div>2–8 nov</div><div>9–15 nov</div><div>16–22 nov</div><div class="bf">23–29 nov<br>Viernes Negro</div><div>30 nov–6 dic</div><div>7–13 dic</div>
+  </div>
+  <div class="legend"><em style="--c: rgba(74,46,26,.28)">Antes</em><em style="--c: var(--accent)">Semana de Viernes Negro</em><em style="--c: var(--tabaco)">Diciembre</em></div>
+</section>
+
+<section>
+  <h2>El día más fuerte fue el miércoles, no el viernes</h2>
+  <p class="sub">Clics a WhatsApp, día por día, en la semana de Viernes Negro.</p>
+  <div class="days">
+    <div class="day"><b>24</b><small>lun 23</small></div>
+    <div class="day"><b>28</b><small>mar 24</small></div>
+    <div class="day peak"><b>40</b><small>mié 25</small></div>
+    <div class="day"><b>26</b><small>jue 26</small></div>
+    <div class="day fri"><b>25</b><small>vie 27</small></div>
+    <div class="day"><b>26</b><small>sáb 28</small></div>
+    <div class="day"><b>21</b><small>dom 29</small></div>
+  </div>
+</section>
+
+<section>
+  <h2>Botas y sombreros se llevaron la semana</h2>
+  <p class="sub">Clics a WhatsApp desde cada categoría en la semana de Viernes Negro. La raya negra marca una semana normal de antes.</p>
+  <div class="cats">
+    <div class="name">Botas</div><div class="track"><i style="width:100.0%"></i><u style="left:59.7%"></u></div><div class="val"><b>62</b>antes 37 · <em>+69&nbsp;%</em></div>
+    <div class="name">Sombreros</div><div class="track"><i style="width:74.2%"></i><u style="left:33.9%"></u></div><div class="val"><b>46</b>antes 21 · <em>+123&nbsp;%</em></div>
+    <div class="name">Ropa</div><div class="track"><i style="width:46.8%"></i><u style="left:37.1%"></u></div><div class="val"><b>29</b>antes 23 · <em>+24&nbsp;%</em></div>
+    <div class="name">Fajas</div><div class="track"><i style="width:12.9%"></i><u style="left:9.7%"></u></div><div class="val"><b>8</b>antes 6</div>
+    <div class="name">Gorras</div><div class="track"><i style="width:12.9%"></i><u style="left:9.7%"></u></div><div class="val"><b>8</b>antes 6</div>
+    <div class="name">Billeteras</div><div class="track"><i style="width:9.7%"></i><u style="left:3.2%"></u></div><div class="val"><b>6</b>antes 2</div>
+    <div class="name">Para montar<small>monturas, mantillones y aperos</small></div><div class="track"><i style="width:8.1%"></i><u style="left:6.5%"></u></div><div class="val"><b>5</b>antes 4</div>
+    <div class="name">Accesorios</div><div class="track"><i style="width:6.5%"></i><u style="left:11.3%"></u></div><div class="val"><b>4</b>antes 7</div>
+  </div>
+  <div class="legend"><em style="--c: var(--accent)">Semana de Viernes Negro</em><em class="tick" style="--c: var(--ink)">Promedio por semana antes (2 al 22 de noviembre)</em></div>
+</section>
+
+<section>
+  <h2>Lo que nos dicen los números</h2>
+  <ul class="facts">
+    <li><b>La gente se adelanta.</b> El movimiento arrancó el lunes 23 y llegó al máximo el miércoles 25, dos días antes del viernes. Quien compra en Viernes Negro decide antes.</li>
+    <li><b>No fue un pico: fue el arranque de la temporada.</b> Las dos semanas de diciembre se quedaron igual de altas, y la del 7 al 13 fue la mejor de las seis (219 clics).</li>
+    <li><b>Los sombreros fueron la sorpresa.</b> Duplicaron sus clics esa semana y siguieron igual de altos en diciembre. Las botas también se duplicaron en diciembre. La ropa casi no cambió, y lo de montar apenas recibe chats desde la página.</li>
+    <li><b>Llegaron clientes que ya conocen la tienda.</b> Las búsquedas por «Barretos» y «Barretos Cartago» se duplicaron. Nadie llegó buscando «Viernes Negro» o «Black Friday»: la página no hablaba de la promoción.</li>
+    <li><b>1 de cada 5 visitas de la temporada llegó desde ChatGPT u otros asistentes de inteligencia artificial</b>.</li>
+  </ul>
+</section>
+
+<div class="next">
+  <h2>Para el Viernes Negro 2027</h2>
+  <p class="sub">Viernes 26 de noviembre de 2027</p>
+  <ol>
+    <li><b>Anunciar desde el lunes 15 de noviembre</b><p>Este año la gente se movió el miércoles. Una semana de aviso en Instagram, Facebook y la página captura a quien está decidiendo.</p></li>
+    <li><b>Poner las ofertas en la página</b><p>Una franja de Viernes Negro arriba, con 4 a 6 productos (empezando por botas y sombreros), su precio y un botón de WhatsApp con el mensaje ya escrito. Así Google también tiene algo que mostrar cuando alguien busca «Viernes Negro botas».</p></li>
+    <li><b>Preparar WhatsApp para el doble de chats</b><p>Respuestas rápidas con precios y tallas, catálogo de WhatsApp Business al día y una segunda persona contestando del 22 al 30 de noviembre. Un chat sin respuesta es una venta perdida.</p></li>
+    <li><b>Una sola campaña hasta el aguinaldo</b><p>Diciembre trajo tantos chats como la semana de Viernes Negro, o más. Conviene planear Viernes Negro y Navidad como una sola temporada, hasta el 20 de diciembre.</p></li>
+    <li><b>Contar ventas, no solo clics</b><p>Desde el 13 de diciembre la página ya registra qué producto y qué botón abrió cada chat. Si en WhatsApp se marca cada venta que vino de la página, el próximo año sabremos cuánto vendió.</p></li>
+  </ol>
+</div>
+
+<footer>
+  <b>Fuente:</b> Google Analytics y Google Search Console de barretos.cr, del 2 de noviembre al 13 de diciembre de 2026. «Antes» es el promedio de las tres semanas previas (2 al 22 de noviembre). Un clic a WhatsApp es una persona que abrió el chat desde la página; no equivale a una venta. Las categorías salen del mensaje que abre cada tarjeta; los botones generales de WhatsApp (19 clics esa semana) no dicen qué producto buscaba la persona.<br>
+  Preparado por CodeaLab · 16 de diciembre de 2026
+</footer>
+
+</div>
+</body>
+</html>

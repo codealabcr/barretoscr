@@ -42,3 +42,6 @@ docs/inversionistas/
 
 # Trabajo local de diseño (críticas, respaldos, capturas): Pages publica el repo.
 .impeccable/
+
+# Reportes para el cliente (datos de GA4/Search Console) — no versionar: Pages publica el repo.
+docs/reportes/
